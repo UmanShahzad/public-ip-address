@@ -148,19 +148,11 @@ mod tests {
     "asn": 13335,
     "name": "Cloudflare, Inc.",
     "domain": "cloudflare.com",
-    "type": "hosting",
     "prefix": "1.1.1.0/24",
     "country": "US",
     "rpki_status": "valid"
   },
-  "company": {
-    "name": "APNIC and Cloudflare DNS Resolver project",
-    "domain": "cloudflare.com"
-  },
-  "hostname": "one.one.one.one",
-  "abuse": {
-    "email": "abuse@cloudflare.com"
-  }
+  "hostname": "one.one.one.one"
 }"#;
 
     #[ignore]
@@ -203,6 +195,7 @@ mod tests {
         );
         assert_eq!(lookup.country_code, Some("AU".to_string()));
         assert_eq!(lookup.asn, Some("AS13335".to_string()));
+        assert_eq!(lookup.asn_org, Some("Cloudflare, Inc.".to_string()));
         assert_eq!(lookup.city, None, "City needs an API key");
         assert_eq!(lookup.is_proxy, None, "Proxy flags need an API key");
     }
